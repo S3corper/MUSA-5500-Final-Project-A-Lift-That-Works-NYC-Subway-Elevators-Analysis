@@ -1,0 +1,15 @@
+jupyter>=1.1
+geopandas>=1.0
+Jinja2>=3.1
+matplotlib>=3.9
+networkx>=3.2
+numpy>=1.26
+osmnx>=2.0,<3
+pandas>=2.2,<3
+pillow>=10
+pyogrio>=0.9
+pyproj>=3.6
+pyreadr>=0.5
+requests>=2.32
+scipy>=1.11
+shapely>=2.0

@@ -1,0 +1,11 @@
+Selection,Rank,Elevator,Origin,Backup station,Walk (ft),Result
+Exposure index,1,EL232,Times Sq-42 St,34 St-Herald Sq,2430.4787111387996,Route found
+Exposure index,2,EL244,Grand Central-42 St,Times Sq-42 St,3108.481550997317,Route found
+Exposure index,3,EL230,Times Sq-42 St,34 St-Herald Sq,2430.4787111387996,Route found
+Exposure index,4,EL277,59 St-Columbus Circle,57 St-7 Av,1133.10792916346,Route found
+Exposure index,5,EL213,34 St-Herald Sq,34 St-Penn Station (1/2/3),1055.1477681787603,Route found
+Longest reported span,1,EL22X,Cortlandt St,Fulton St (J/Z/A/C/2/3/4/5),490.0503871501304,Route found
+Longest reported span,2,EL12X,WTC Cortlandt,Cortlandt St,690.1366822388734,Route found
+Longest reported span,3,EL717X,Fulton St (J/Z/A/C/2/3/4/5),Cortlandt St,490.0503871501304,Route found
+Longest reported span,4,EL225,34 St-Penn Station (A/C/E),34 St-Penn Station (1/2/3),780.3345750180089,Route found
+Longest reported span,5,EL132,161 St-Yankee Stadium,149 St-Hostos,3925.5258946815043,Route found

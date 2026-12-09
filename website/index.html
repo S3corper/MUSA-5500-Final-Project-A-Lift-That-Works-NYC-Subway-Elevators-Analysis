@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A MUSA 5500 project explaining six questions about New York City subway elevator reliability and step-free access.">
+  <title>A Lift That Works | NYC Subway Elevators</title>
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="reading-sidebar.css">
+  <script src="reading-sidebar.js" defer></script>
+</head>
+<body class="editorial">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#overview">
+        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true" focusable="false">
+          <path d="M3 8Q4 3 9 4L28 3Q33 3 33 9L32 28Q32 33 26 33L8 32Q3 32 3 27Z" fill="#f3d98b" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13 12v13m-4-9 4-4 4 4m6-4v13m-4-4 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        A Lift That Works
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#data">Data</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#outcome">Outcome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="overview" class="hero" aria-labelledby="site-title">
+      <div class="hero-copy">
+        <p class="course">MUSA 5500 Final Project | Leo Leung</p>
+        <h1 id="site-title">A Lift That <em>Works</em></h1>
+        <p class="lead">What happens when a New York City subway elevator stops working?</p>
+        <p>Imagine you need to reach the train without using stairs. An elevator can help you get there. If it stops, you might need to go to another station. This project checks how often elevators stop, where a backup might be, and which lifts should get a closer look.</p>
+        <a class="button" href="#analysis">Explore the six questions</a>
+      </div>
+      <figure class="hero-art">
+        <svg viewBox="0 0 360 315" fill="none" aria-hidden="true" focusable="false">
+          <path d="M55 41C119 12 245 12 301 53c44 32 45 146 9 202-27 41-123 49-191 29-46-13-89-48-98-102C8 121 24 55 55 41Z" fill="#f3d98b"/>
+          <g stroke="#2b2825" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 265c35-3 69-1 105-3m-94 13c20-1 38 0 57-2m26-12c56-1 108 0 163 1m-26 10 37 1"/>
+            <path d="M79 261 76 94Q75 70 97 69l136-3q27 0 29 24l4 172" fill="#fffdf8"/>
+            <path d="M98 257 96 101q-1-15 16-15l110-2q20-1 21 15l2 158" fill="#cbd8bc"/>
+            <path d="m171 87 2 169M99 257l146 1m-116-63 24 1m42 0 24-1"/>
+            <path d="m74 107-11-2m3 13-8 5m225-66 15-12m-7 28 17-1M58 174l-12-5m12 18-15 4"/>
+            <path d="M131 46q10-3 34-2l49-1 1 21-83 2Z" fill="#fffdf8"/>
+            <path d="M149 59v-8m-6 6 6-6 6 6m40-7v9m-6-6 6 6 6-6" stroke-width="2.4"/>
+            <path d="M128 148q4-9 14-5m62 1q9-7 16 1m-67 24q18 14 37-2" stroke-width="2.7"/>
+            <path d="M271 213q15-9 20-4m-20 11q10-2 15 2m-15-15 8-10"/>
+            <path d="M37 226q17 5 25 21m-21-9q9 3 13 11m245-79v20m-9-10 18 0" stroke-width="2.2"/>
+            <path d="m105 102 9-10m-9 20 17-17m108 143 8-9m-7 18 8-8" stroke-width="1.5"/>
+          </g>
+          <circle cx="138" cy="155" r="3.8" fill="#2b2825"/>
+          <circle cx="210" cy="154" r="4.5" fill="#2b2825"/>
+          <circle cx="174" cy="54" r="2.6" fill="#397653"/>
+        </svg>
+      </figure>
+    </section>
+
+    <aside class="reading-sidebar">
+      <details class="section-menu">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#data">Data</a></li>
+            <li>
+              <a href="#analysis">Analysis</a>
+              <ol>
+                <li><a href="#q1">Stops and outage length</a></li>
+                <li><a href="#q2">People and places</a></li>
+                <li><a href="#q3">Backup walks</a></li>
+                <li><a href="#q4">Elevator priorities</a></li>
+                <li><a href="#q5">Low availability</a></li>
+                <li><a href="#q6">Patterns on the map</a></li>
+              </ol>
+            </li>
+            <li><a href="#outcome">Outcome</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+
+    <section id="data" class="chapter" aria-labelledby="data-title">
+      <div class="chapter-heading">
+        <h2 id="data-title">Data</h2>
+        <p>We start with records of when the lifts worked. Then we use maps and other records to see what’s around each station and where people could go if a lift stops.</p>
+      </div>
+      <dl class="data-list">
+        <div>
+          <dt>When lifts work</dt>
+          <dd>The MTA reports how many hours each lift was available and how often it stopped unexpectedly. The main comparison covers <strong>November 2025 to October 2026</strong> at 126 station complexes with full or partial access. A complex is one station or a group of connected stations. Question 6 uses reports from <strong>January 2015 to October 2026</strong> to look for patterns. The MTA equipment list gives each lift a number and a location.</dd>
+          <dd class="source-links"><a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78">MTA monthly reports</a> <a href="https://data.ny.gov/Transportation/MTA-Subway-Elevator-and-Escalator-Asset-Inventory/94fv-bak7">MTA equipment list</a></dd>
+        </div>
+        <div>
+          <dt>Outage notices</dt>
+          <dd>Transit Lab saves changes to MTA notices. The archive used here runs from <strong>October 2 to December 2, 2026 (UTC)</strong>. It records when a notice disappears. Confirming that a lift was fixed takes a separate check. The notebook also saved its own view of the MTA feed for December 9.</dd>
+          <dd class="source-links"><a href="https://docs.transitlab.nyc/datasets/elevator-outages/">Transit Lab archive</a> <a href="https://www.mta.info/elevator-escalator-status">MTA elevator status</a></dd>
+        </div>
+        <div>
+          <dt>Riders and neighbors</dt>
+          <dd>The MTA estimated how many times people used senior or disability fares to enter stations in 2025. The Census Bureau’s 2024 five-year survey estimates include how many residents are 65 or older and how many have a disability. The Census map shows which small area each station is in.</dd>
+          <dd class="source-links"><a href="https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-Beginning-2025/5wq4-mkjj">MTA fare entries</a> <a href="https://api.census.gov/data/2024/acs/acs5.html">Census survey estimates</a> <a href="https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_36_tract.zip">2024 New York census tract boundaries</a></dd>
+        </div>
+        <div>
+          <dt>Hotel rooms</dt>
+          <dd>NYC Finance’s tax-year 2027 property list shows where hotels are. The Furman Center compiled the room counts reported in NYC property records from 2020 or 2021. Those counts tell us how many rooms the hotels had at that time.</dd>
+          <dd class="source-links"><a href="https://data.cityofnewyork.us/City-Government/Hotels-Properties-Citywide/tjus-cn27/about_data">NYC Finance hotel properties</a> <a href="https://github.com/FurmanCenter/nyc-hotels/blob/main/prep-data.Rmd">Furman Center room data</a></dd>
+        </div>
+        <div>
+          <dt>Stations, entrances, and walks</dt>
+          <dd>MTA records locate stations, their entrances, and street elevators. The notebook uses a walking map made from OpenStreetMap. It checks for mapped barriers like stairs and raised curbs before measuring a walk.</dd>
+          <dd class="source-links"><a href="https://data.ny.gov/d/39hk-dx4f">MTA station locations</a> <a href="https://data.ny.gov/Transportation/MTA-Subway-Entrances-and-Exits-2024/i9wp-a4ja">MTA entrances and exits</a> <a href="https://www.mta.info/accessibility/stations">MTA accessible stations</a> <a href="https://download.bbbike.org/osm/bbbike/NewYork/">OpenStreetMap extract</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors and license</a></dd>
+        </div>
+        <div>
+          <dt>Background maps</dt>
+          <dd>Borough outlines, subway lines, and city streets help us see where each result is. The NYC Planning street layers draw the background. The OpenStreetMap paths are what the notebook uses to measure walks.</dd>
+          <dd class="source-links"><a href="https://data.nyc.gov/City-Government/Borough-Boundaries/gthc-hcne">NYC borough boundaries</a> <a href="https://www.mta.info/developers">MTA subway routes</a> <a href="https://data.cityofnewyork.us/City-Government/LION/2v4z-66xt">NYC Planning street map</a></dd>
+        </div>
+      </dl>
+      <details class="evidence">
+        <summary>See the notebook’s input files</summary>
+        <div class="evidence-body">
+          <p><strong>Source records saved in <code>data/raw/</code></strong></p>
+          <ul>
+            <li>MTA elevator reports and equipment locations in <code>mta_<wbr>elevator_<wbr>escalator_<wbr>monthly.csv</code> and <code>mta_<wbr>elevator_<wbr>asset_<wbr>inventory.geojson</code>.</li>
+            <li>Archived MTA notices in <code>mta_<wbr>elevator_<wbr>outage_<wbr>archive_<wbr>2026_<wbr>on.csv</code>.</li>
+            <li>MTA stations, entrances, and 2025 fare-entry totals in <code>mta_<wbr>subway_<wbr>stations.geojson</code>, <code>mta_<wbr>subway_<wbr>entrances_<wbr>exits_<wbr>2024.geojson</code>, and <code>mta_<wbr>station_<wbr>ridership_<wbr>2025.csv</code>.</li>
+            <li>Census survey estimates and boundaries in <code>acs_<wbr>2024_<wbr>5year_<wbr>tracts.csv</code> and <code>ny_<wbr>2024_<wbr>tract_<wbr>boundaries.zip</code>.</li>
+            <li>Hotel locations, tax year, and reported room counts in <code>nyc_<wbr>hotel_<wbr>properties_<wbr>latest.csv</code>, <code>nyc_<wbr>hotel_<wbr>properties_<wbr>taxyear.txt</code>, and <code>nyu_<wbr>furman_<wbr>hotels_<wbr>2021.rds</code>.</li>
+          </ul>
+          <p><strong>Prepared routing and map data</strong></p>
+          <ul>
+            <li><code>data/raw/<wbr>mta_<wbr>walking_<wbr>street_<wbr>elevators.geojson</code> locates documented street access elevators. <code>data/raw/<wbr>nyc_<wbr>step_<wbr>free_<wbr>walk_<wbr>graph.npz</code> holds the OpenStreetMap paths that the notebook can check for backup walks.</li>
+            <li><code>nyc-basemap.geojson</code>, <code>nyc-citywide-<wbr>street-display.json</code>, and <code>nyc-citywide-<wbr>streets.geojson.gz</code> in <code>notebooks/<wbr>basemap_assets/</code> hold the map layers and street display data.</li>
+            <li><code>q3_<wbr>walking_<wbr>routes.geojson</code> in <code>notebooks/<wbr>question_outputs/</code> stores the paths drawn on the Question 3 map.</li>
+          </ul>
+          <p><strong>Saved case lists and MTA feed</strong></p>
+          <ul>
+            <li>Question 6 picks five elevators from <code>outputs/<wbr>top5_<wbr>elevator_<wbr>exposure.csv</code> and five from <code>outputs/<wbr>top5_<wbr>elevator_<wbr>repair_<wbr>spans.csv</code>. One list ranks elevators using station entries and past outage reports. The other ranks them by how long their notices stayed in the archive.</li>
+            <li>The notebook uses the <a href="https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene.json">MTA outage feed</a> and <a href="https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene_equipments.json">MTA equipment feed</a> for its status view. The ZIP bundles <code>mta_<wbr>live_<wbr>outages.json</code> in <code>notebooks/<wbr>question_outputs/</code> from <strong>6:33 a.m. EST on December 9, 2026</strong>.</li>
+            <li>The saved Question 6 routes used the <strong>5:13 a.m. EST</strong> snapshot that same day. Rerunning Question 6 reads the bundled 6:33 a.m. file and can produce different routes.</li>
+          </ul>
+        </div>
+      </details>
+      <section class="evidence snapshot">
+        <h3 class="evidence-title">Saved MTA elevator status</h3>
+        <div class="evidence-body">
+          <p>At <strong>6:33 a.m. EST on December 9, 2026</strong>, <strong>421 of 430</strong> mapped elevators had no active outage notice. The map groups eight under repair and one under planned work or replacement. It shows zero active maintenance outages. This is a saved view from that morning. Check the <a href="https://www.mta.info/elevator-escalator-status">current MTA status</a> before traveling.</p>
+          <iframe class="map" src="evidence/mta_live_elevator_status.html" title="Saved MTA elevator status from December 9, 2026 at 6:33 a.m. EST" loading="lazy"></iframe>
+          <p class="evidence-links"><a href="evidence/mta_live_elevator_status.html">Open the saved status map full-screen</a></p>
+          <figure class="chart">
+            <img src="evidence/mta_live_reasons.png" width="1574" height="623" loading="lazy" alt="Outage reasons in the saved MTA feed. Seven notices said Repair, one said Under Investigation, and one said Capital Replacement.">
+            <figcaption>The chart uses the reasons as reported by the MTA. The map counts the notice marked Under Investigation with Repair. <a href="evidence/mta_live_reasons.png">Open full-size chart</a></figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <section id="analysis" class="chapter analysis" aria-labelledby="analysis-title">
+      <div class="chapter-heading">
+        <h2 id="analysis-title">Analysis</h2>
+        <p>Six questions, from counting broken lifts to finding a way around them.</p>
+      </div>
+      <nav class="question-nav" aria-label="Jump to a question">
+        <ol>
+          <li><a href="#q1">How often and how long?</a></li>
+          <li><a href="#q2">Who and what is nearby?</a></li>
+          <li><a href="#q3">How far to a backup?</a></li>
+          <li><a href="#q4">Which lifts should we check first?</a></li>
+          <li><a href="#q5">Where did lifts often fall below 95%?</a></li>
+          <li><a href="#q6">Is there a pattern on the map?</a></li>
+        </ol>
+      </nav>
+
+      <article id="q1" class="question" aria-labelledby="question-1">
+        <span class="question-number" aria-hidden="true">1</span>
+        <div class="question-body">
+          <h3 id="question-1">How often do elevators stop, and for how long?</h3>
+          <ol class="method">
+            <li><strong>Count surprise stops.</strong> Add the MTA’s unplanned outages at each station complex.</li>
+            <li><strong>Add the time the lifts were unavailable.</strong> Add the hours for each elevator, for all reported causes. Two elevators out for one hour each add up to two elevator-hours.</li>
+            <li><strong>Time the notices.</strong> Group updates about the same outage. Measure from the reported start to when the notice first disappeared. Confirming a repair takes a separate check.</li>
+          </ol>
+          <div class="result">
+            <h4>What we found</h4>
+            <p>There were <strong>7,227 unplanned outages</strong>. <strong>Lexington Av/63 St</strong> had the most unplanned reports (268). <strong>Times Sq–42 St</strong> had the most unavailable time (9,779 elevator-hours).</p>
+            <p>The middle length among <strong>2,594 completed reports</strong> in the separate archive was <strong>2.4 hours</strong>. The 110.1-hour result at 61 St–Woodside came from one report.</p>
+          </div>
+          <section class="evidence">
+            <h4 class="evidence-title">Outage charts</h4>
+            <div class="evidence-body">
+              <figure class="chart">
+                <img src="evidence/q1_station_rankings.png" width="2375" height="943" loading="lazy" alt="Two station rankings. Lexington Av/63 St leads in unplanned reports. Times Sq–42 St leads in unavailable elevator-hours.">
+                <figcaption>Unplanned outages and unavailable elevator-hours, November 2025 to October 2026. <a href="evidence/q1_station_rankings.png">Open full-size chart</a></figcaption>
+              </figure>
+              <figure class="chart">
+                <img src="evidence/q1_reported_spans.png" width="1574" height="783" loading="lazy" alt="Ranking by average time from reported outage start to removal from the feed. 61 St–Woodside is the longest average, based on one report.">
+                <figcaption>The archive covers October 2 through December 2, 2026 (UTC). This chart includes reports that started within archive coverage and were removed from the feed. Ongoing reports and earlier starts are excluded. <a href="evidence/q1_reported_spans.png">Open full-size chart</a></figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article id="q2" class="question" aria-labelledby="question-2">
+        <span class="question-number" aria-hidden="true">2</span>
+        <div class="question-body">
+          <h3 id="question-2">Who and what is near each station?</h3>
+          <ol class="method">
+            <li><strong>Find the station’s Census area.</strong> Read the estimates of residents who are 65 or older and residents with disabilities. Two stations in the same area can show the same residents.</li>
+            <li><strong>Count fare entries per day.</strong> Divide the station’s yearly senior and disability fare entries by 365. One rider can enter more than once.</li>
+            <li><strong>Count reported hotel rooms.</strong> Keep hotels and motels with a clear, positive room count. Assign each property once to the closest studied station it can reach on a screened walk of at most <strong>800 ft</strong>.</li>
+          </ol>
+          <div class="result">
+            <h4>What we found</h4>
+            <p>A different station can lead depending on what we count.</p>
+            <dl class="leaders">
+              <div><dt>Residents age 65+</dt><dd>Howard Beach–JFK Airport <strong>2,384 residents</strong></dd></div>
+              <div><dt>Residents with disabilities</dt><dd>149 St–Hostos <strong>2,208 residents</strong></dd></div>
+              <div><dt>Senior and disability fare entries</dt><dd>Times Sq–42 St <strong>5,088 entries per day</strong></dd></div>
+              <div><dt>Reported hotel rooms</dt><dd>57 St–7 Av <strong>5,544 rooms at 13 properties</strong></dd></div>
+            </dl>
+            <p>These are clues about who might need access nearby. The hotel numbers describe room capacity in 2020–21. Counting people affected by an outage would take separate records.</p>
+          </div>
+          <section class="evidence">
+            <h4 class="evidence-title">People and places map</h4>
+            <div class="evidence-body">
+              <p>Use the switches under <strong>Map layers</strong> to choose what to see. Select a station circle to read its number.</p>
+              <iframe class="map" src="evidence/q2_exposure.html" title="Station map of residents, fare entries, and reported hotel rooms" loading="lazy"></iframe>
+              <p class="evidence-links"><a href="evidence/q2_exposure.html">Open the people and places map full-screen</a></p>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article id="q3" class="question" aria-labelledby="question-3">
+        <span class="question-number" aria-hidden="true">3</span>
+        <div class="question-body">
+          <h3 id="question-3">How far is the walk to a step-free backup?</h3>
+          <ol class="method">
+            <li><strong>Start at a documented street access point.</strong> Look for a path to a different, fully accessible station.</li>
+            <li><strong>Follow the paths on the map.</strong> The search screens mapped stairs, raised curbs, and other recorded barriers. Add the length of each part of the route in feet.</li>
+            <li><strong>Keep the shortest walk for each station.</strong> Show the ten stations whose shortest walks are the longest.</li>
+          </ol>
+          <div class="result">
+            <h4>What we found</h4>
+            <p>The longest walk to a nearest backup was <strong>13,672 ft</strong>, from <strong>Far Rockaway–Mott Av</strong> to <strong>Beach 67 St</strong>. The ten walks shown ranged from 8,202 to 13,672 ft. Five exceeded 10,000 ft.</p>
+            <p>The map found a route for <strong>118 of 126</strong> station complexes. Eight had no route in the available data. Before using a route, check street conditions, train service, and the elevators between the entrance and the platform.</p>
+          </div>
+          <section class="evidence">
+            <h4 class="evidence-title">The ten longest backup walks</h4>
+            <div class="evidence-body">
+              <p>Choose a station pair on the map to zoom to its path. Select the route to see its entrances and distance.</p>
+              <iframe class="map" src="evidence/q3_alternative_cases.html" title="Street map of ten longest walks to the nearest step-free backup" loading="lazy"></iframe>
+              <p class="evidence-links"><a href="evidence/q3_alternative_cases.html">Open the backup walks map full-screen</a></p>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article id="q4" class="question" aria-labelledby="question-4">
+        <span class="question-number" aria-hidden="true">4</span>
+        <div class="question-body">
+          <h3 id="question-4">Which elevators should get a closer look first?</h3>
+          <ol class="method">
+            <li><strong>Make four lists.</strong> Compare surprise stops per month, the share of time a lift was unavailable, daily senior and disability fare entries at its station, and the length of the backup walk.</li>
+            <li><strong>Turn each place in line into points.</strong> Keep elevators with a location, 12 months of records, and all four measures. On each list, start counting places at the smallest value. For a tie, share the average place. Divide the place by the number of elevators and multiply by 100.</li>
+            <li><strong>Give all four lists an equal say.</strong> Add the four point values and divide by four. A higher score puts the elevator earlier on the review list.</li>
+          </ol>
+          <div class="result">
+            <h4>What we found</h4>
+            <p>Out of <strong>318</strong> elevators, <strong>EL396 at Myrtle–Wyckoff Avs</strong> came first with <strong>82.35 out of 100</strong>. It had frequent surprise stops and a long backup walk of <strong>8,788 ft</strong>. <strong>EL619 at Times Sq–42 St</strong> came second with <strong>81.37</strong>. The score helps decide what to review.</p>
+          </div>
+          <section class="evidence">
+            <h4 class="evidence-title">Elevator priority scores and map</h4>
+            <div class="evidence-body">
+              <p>For <strong>EL396</strong>, the four point values were <strong>97.33</strong> for surprise stops, <strong>86.48</strong> for time unavailable, <strong>48.11</strong> for the station’s fare entries, and <strong>97.48</strong> for the backup walk. Averaging them gives <strong>82.35</strong>.</p>
+              <iframe class="map" src="evidence/q4_priority_map.html" title="Map of the 20 elevators with the highest review scores" loading="lazy"></iframe>
+              <p class="evidence-links"><a href="evidence/q4_priority_map.html">Open the priority map full-screen</a> <a href="evidence/q4_priority_list.csv" download>Download the full priority list (CSV)</a></p>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article id="q5" class="question" aria-labelledby="question-5">
+        <span class="question-number" aria-hidden="true">5</span>
+        <div class="question-body">
+          <h3 id="question-5">Which stations most often fell below 95%?</h3>
+          <ol class="method">
+            <li><strong>Add the hours for each month.</strong> Divide all available elevator-hours at a station by all reported elevator-hours there.</li>
+            <li><strong>Mark a month under 95%.</strong> Think of a row of 100 hours. If the elevators were available for fewer than 95 of those hours, the month gets a mark.</li>
+            <li><strong>Count the marked months.</strong> Compare stations with all 12 months of records.</li>
+          </ol>
+          <div class="result">
+            <h4>What we found</h4>
+            <p><strong>Times Sq–42 St</strong> was the only complex below 95% in <strong>all 12 months</strong>. <strong>Sutphin Blvd–Archer Av–JFK Airport</strong> had seven marked months and <strong>Church Av</strong> had six.</p>
+            <p>Of the 118 complexes with a full year of records, <strong>43</strong> had at least one marked month and <strong>75</strong> had zero. The map shows <strong>327</strong> complexes with fewer than 12 observed months in gray. This measure describes elevator-hours. A complete step-free path can depend on several elevators.</p>
+          </div>
+          <section class="evidence">
+            <h4 class="evidence-title">Low availability map and chart</h4>
+            <div class="evidence-body">
+              <p>Use the color key to read the number of marked months. Select a station to see its records.</p>
+              <iframe class="map" src="evidence/q5_low_availability_map.html" title="NYC station map colored by months below 95 percent elevator availability" loading="lazy"></iframe>
+              <p class="evidence-links"><a href="evidence/q5_low_availability_map.html">Open the availability map full-screen</a> <a href="evidence/q5_low_availability_ranking.csv" download>Download the station ranking (CSV)</a></p>
+              <figure class="chart">
+                <img src="evidence/q5_low_availability.png" width="1415" height="815" loading="lazy" alt="Times Sq–42 St had 12 months below 95 percent, Sutphin Blvd–Archer Av–JFK Airport had seven, and Church Av had six.">
+                <figcaption>Highest-ranked complexes by number of months below 95%. <a href="evidence/q5_low_availability.png">Open full-size chart</a></figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article id="q6" class="question" aria-labelledby="question-6">
+        <span class="question-number" aria-hidden="true">6</span>
+        <div class="question-body">
+          <h3 id="question-6">Do repeated outages form a pattern on the map?</h3>
+          <ol class="method">
+            <li><strong>Compare neighbors.</strong> For each of 356 elevators, compare how often it stopped unexpectedly with the rates of its eight nearest neighbors. Shuffle the rates across the same locations to see what patterns happen by chance.</li>
+            <li><strong>Check the elevators that stopped most often.</strong> See whether the highest-rate quarter is closer together than random groups of the same size. Also check for individual groups on the map.</li>
+            <li><strong>Try ten backup walks.</strong> Use five elevators chosen by the project’s rider-exposure index and five chosen by longest archived outage notice. Screen backup stations using the outage snapshot saved for these routes at <strong>5:13 a.m. EST on December 9, 2026</strong>.</li>
+          </ol>
+          <div class="result">
+            <h4>What we found</h4>
+            <p><strong>Nearby elevators tended to have similar outage rates.</strong> The highest-rate quarter did not bunch together more tightly than random groups. No individual group passed the project’s statistical check.</p>
+            <p>All <strong>ten</strong> selected cases had a possible backup walk, from <strong>490 to 3,926 ft</strong>. These are street-level options under the saved snapshot.</p>
+          </div>
+          <section class="evidence">
+            <h4 class="evidence-title">Outage patterns and backup walks</h4>
+            <div class="evidence-body">
+              <p>Select a case or route to see its details. The route search looked for entrances at other fully accessible stations with an ADA elevator listed in service and no active notice for that lift in the route snapshot. It considered entrances within 5,906 ft in a straight line, then measured the walk along mapped paths.</p>
+              <p>For the neighbor comparison, Global Moran’s I was <strong>0.160</strong> (permutation <em>p</em> = 0.001). Elevators in the highest-rate quarter averaged <strong>2,703 ft</strong> to the nearest other elevator in that group. Random groups averaged <strong>2,430 ft</strong> (one-sided <em>p</em> = 0.824 for tighter spacing). No local result passed the 5% cutoff after adjustment for multiple tests.</p>
+              <iframe class="map" src="evidence/q6_spatial_patterns.html" title="Map of ten elevator cases, backup walks, and geographic outage-rate patterns" loading="lazy"></iframe>
+              <p class="evidence-links"><a href="evidence/q6_spatial_patterns.html">Open the pattern map full-screen</a> <a href="evidence/q6_walk_alternatives.csv" download>Download the ten backup walks (CSV)</a> <a href="evidence/q6_spatial_tests.csv" download>Download the test results (CSV)</a></p>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <section id="outcome" class="chapter outcome" aria-labelledby="outcome-title">
+      <div class="outcome-copy">
+        <h2 id="outcome-title">Outcome</h2>
+        <p class="outcome-lead">Getting to the train without stairs depends on the lifts working and having a way around when they stop.</p>
+        <p>The study found different problems at different stations. <strong>Times Sq–42 St</strong> stood out for months of low availability. <strong>Far Rockaway–Mott Av</strong> stood out for its long backup walk. The review score puts both kinds of information alongside outage frequency and station fare entries.</p>
+        <p>Before a trip, check which entrances and trains you can use and whether the elevators on your route are working.</p>
+        <a class="button" href="https://www.mta.info/elevator-escalator-status">Check current MTA elevator status</a>
+        <p><a href="https://www.mta.info/accessibility/stations">Find accessible MTA stations</a></p>
+      </div>
+      <figure class="outcome-art">
+        <img src="images/map-route.svg" width="320" height="230" alt="" decoding="async" loading="lazy">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A Lift That Works · MUSA 5500</p>
+    <a href="#overview">Back to overview</a>
+  </footer>
+</body>
+</html>

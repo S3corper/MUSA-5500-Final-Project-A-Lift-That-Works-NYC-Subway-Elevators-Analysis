@@ -1,0 +1,95 @@
+.reading-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  align-self: start;
+  min-width: 0;
+  margin-block-end: .75rem;
+}
+
+.section-menu {
+  border: 1px solid var(--line);
+  border-radius: .48rem .65rem .45rem .7rem;
+  background: var(--white);
+}
+
+.section-menu summary {
+  min-height: 2.75rem;
+  padding: .5rem .8rem;
+  color: var(--green);
+  font: 700 1.2rem/1.45 var(--hand);
+  cursor: pointer;
+}
+
+.section-menu summary::marker { font-size: .7em; }
+.section-menu summary:hover { text-decoration: underline; text-underline-offset: .17em; }
+
+.section-menu nav {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .4rem .5rem .55rem;
+}
+
+.section-menu ul { padding: 0; margin: 0; list-style: none; }
+.section-menu ol {
+  margin: 0 0 .25rem .65rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line);
+}
+.section-menu ol li::marker { color: var(--green); font-size: .875rem; }
+
+.section-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: .33rem .55rem;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.section-menu ol a { font-size: .9375rem; font-weight: 600; }
+.section-menu a:hover { text-decoration: underline; }
+.section-menu a[aria-current="location"] {
+  border-radius: .3rem .55rem .3rem .45rem;
+  background: var(--sage);
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 64rem) {
+  #main {
+    display: grid;
+    grid-template-columns: minmax(11rem, 12.5rem) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  #overview { grid-column: 1 / -1; }
+  #main > .chapter { grid-column: 2; }
+  .reading-sidebar {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    inset-block-start: 1rem;
+    margin-block: 1rem 0;
+  }
+  .section-menu nav {
+    border-top: 1px solid var(--line);
+    max-height: calc(100vh - 5rem);
+  }
+}
+
+@media (width < 64rem) {
+  .section-menu nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: min(65vh, 27rem);
+    border: 1px solid var(--line);
+    border-radius: 0 0 .5rem .6rem;
+    background: var(--white);
+    box-shadow: 2px 3px 0 var(--line);
+  }
+  .section-menu a { min-height: 2.75rem; }
+  #main > .chapter, #main article[id] { scroll-margin-top: 4rem; }
+  #main :where(a, summary, iframe) { scroll-margin-top: 4rem; }
+}
