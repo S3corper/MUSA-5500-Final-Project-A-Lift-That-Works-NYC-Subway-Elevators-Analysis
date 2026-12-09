@@ -2,14 +2,14 @@
 
 Leo Leung’s MUSA 5500 final project examines how often New York City subway elevators go out of service, how far riders may need to walk to reach a step-free backup, and where recurring outages merit closer review.
 
-[Visit the project website](https://a-lift-that-works-nyc.genial-tetra-8373.chatgpt.site/) · [Open the Jupyter notebook](notebooks/step_by_step.ipynb)
+[Visit the project website](https://s3corper.github.io/MUSA-5500-Final-Project-A-Lift-That-Works-NYC-Subway-Elevators-Analysis/) · [Open the Jupyter notebook](notebooks/step_by_step.ipynb)
 
 ## Files
 
 - [Notebook](notebooks/step_by_step.ipynb) — Six research questions with saved results, interactive maps, and explanations.
 - [Input data](data/raw/) — Cached MTA, Transit Lab, Census, NYC Finance, Furman Center, and OpenStreetMap data used in the notebook.
 - [Results](notebooks/question_outputs/) and [case selection tables](outputs/) — Maps, figures, CSV files, and the saved MTA outage snapshot.
-- [Website files](website/) — The HTML, styles, scripts, and exhibits from the project website. Open [website/index.html](website/index.html) in a browser after cloning or downloading the repository.
+- [Website files](docs/) — The HTML, styles, scripts, and exhibits from the project website. Open [docs/index.html](docs/index.html) in a browser after cloning or downloading the repository.
 
 ## Run the notebook
 
